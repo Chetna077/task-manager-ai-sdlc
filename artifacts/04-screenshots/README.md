@@ -24,6 +24,10 @@ There are two workflows in CodeMie. They are kept apart on purpose.
 | 7 | `07-updated-run-01-succeeded-8-assistants-highlighted.png` | Whole run | None recorded | n/a |
 | 8a | `08a-updated-yaml-ba-false-planning-true-highlighted.png` | Workflow setup | `interrupt_before` false (BA), true (Planning) | n/a (setting) |
 | 8b | `08b-updated-yaml-design-code-review-true-highlighted.png` | Workflow setup | `interrupt_before: true` | n/a (setting) |
+| 9 | `09-github-pr-2-merged-with-test-evidence-highlighted.png` | Pull request | PR text says "approved by a human reviewer at each step" | Chetna (PR author and owner) |
+| 10 | `10-jira-scrum-5-epic-highlighted.png` | Jira epic | None | n/a |
+| 11 | `11-jira-scrum-5-child-stories-and-release-comment-highlighted.png` | Jira stories and release comment | Comment text mentions human approval | Chetna (comment author) |
+| 12 | `12-codemie-analytics-token-usage-highlighted.png` | Token usage | None | n/a |
 
 ## Screenshots
 
@@ -83,6 +87,31 @@ There are two workflows in CodeMie. They are kept apart on purpose.
 - **Boxed:** red: the `true` lines before Solution_Design, Code_Development and Code_Review.
 - **Proves:** the later states carry the approval setting too.
 
+### 9. `09-github-pr-2-merged-with-test-evidence-highlighted.png`
+- **Step:** GitHub pull request #2, "Tags, archive/restore, pagination and accessibility improvements (release 1.1.0)".
+- **Approval type:** the PR text says the work was "approved by a human reviewer at each step". This is the author's statement, not a platform record.
+- **Who approved:** Chetna merged the PR into `main` (12 commits, 27 files changed).
+- **Boxed:** yellow: the Merged status and the test evidence (backend 56 passed, Playwright 15 passed, build artefact). Red: the human-approval sentence.
+- **Proves:** the code from the CodeMie flow (done with Claude Code through CodeMie) was reviewed and merged, and the PR records the test results.
+
+### 10. `10-jira-scrum-5-epic-highlighted.png`
+- **Step:** Jira epic SCRUM-5 in the Capstone space.
+- **Approval type:** none.
+- **Boxed:** the epic title and its scope list of stories.
+- **Proves:** the epic and its stories exist in Jira. The epic status shows To Do while its stories show Done (screenshot 11); this is a status mismatch to be aware of.
+
+### 11. `11-jira-scrum-5-child-stories-and-release-comment-highlighted.png`
+- **Step:** the child work items of SCRUM-5 and the release comment.
+- **Approval type:** the comment says the workflow had human approval at each step. This is a written statement, not a platform record.
+- **Who approved:** Chetna wrote the comment.
+- **Boxed:** yellow: the child stories (SCRUM-7 to SCRUM-11 shown, 10 in total) and the comment. Red: the sentence "8 separate CodeMie assistants with human approval at each step".
+- **Proves:** the stories are done and the release (tests, PR link) was recorded on the epic. Do not use the red sentence as proof of approvals; use screenshots 4, 5 and 6.
+
+### 12. `12-codemie-analytics-token-usage-highlighted.png`
+- **Step:** the CodeMie Analytics dashboard (no time filter selected).
+- **Approval type:** none.
+- **Boxed:** total money spent ($6.32), CLI cost ($6.32), total tokens (10,620,045), LLM input tokens (52,797), LLM output tokens (134,116) and CLI invocations (277).
+- **Proves:** the usage was recorded as CLI usage, which matches the Code step done with the Claude Code CLI through CodeMie. The platform shows 0 workflow invocations in this view, so do not use it as proof of workflow runs.
+
 ## Not captured in this folder
-- Test results (backend 56 of 56, Playwright 15 of 15): see `tests/reports/` and `docs/test-and-build-report.md`.
-- Token usage and the Jira and pull request pages (SCRUM-5, pull request #2): not captured in this set.
+- Test results (backend 56 of 56, Playwright 15 of 15): a terminal or report screenshot is still needed. The results are written in `docs/test-and-build-report.md` and in the PR text (screenshot 9).
