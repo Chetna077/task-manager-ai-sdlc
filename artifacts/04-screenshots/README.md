@@ -28,6 +28,7 @@ There are two workflows in CodeMie. They are kept apart on purpose.
 | 10 | `10-jira-scrum-5-epic-highlighted.png` | Jira epic | None | n/a |
 | 11 | `11-jira-scrum-5-child-stories-and-release-comment-highlighted.png` | Jira stories and release comment | Comment text mentions human approval | Chetna (comment author) |
 | 12 | `12-codemie-analytics-token-usage-highlighted.png` | Token usage | None | n/a |
+| 13 | `13-github-ci-backend-and-e2e-tests-pass-highlighted.png` | Tests | None | n/a |
 
 ## Screenshots
 
@@ -113,5 +114,11 @@ There are two workflows in CodeMie. They are kept apart on purpose.
 - **Boxed:** total money spent ($6.32), CLI cost ($6.32), total tokens (10,620,045), LLM input tokens (52,797), LLM output tokens (134,116) and CLI invocations (277).
 - **Proves:** the usage was recorded as CLI usage, which matches the Code step done with the Claude Code CLI through CodeMie. The platform shows 0 workflow invocations in this view, so do not use it as proof of workflow runs.
 
+### 13. `13-github-ci-backend-and-e2e-tests-pass-highlighted.png`
+- **Step:** the Checks tab of pull request #2 (GitHub Actions workflow "CI").
+- **Approval type:** none.
+- **Boxed:** the green check on commit `f603903`, the two jobs `backend-tests` and `e2e-tests` (both passed), and "succeeded on Oct 23 in 44s".
+- **Proves:** the automated backend and end-to-end tests passed on the pull request. The job log was empty when captured, so the counts (backend 56, Playwright 15) are not visible here. They are in the PR text (screenshot 9) and in `docs/test-and-build-report.md`.
+
 ## Not captured in this folder
-- Test results (backend 56 of 56, Playwright 15 of 15): a terminal or report screenshot is still needed. The results are written in `docs/test-and-build-report.md` and in the PR text (screenshot 9).
+- A local terminal screenshot of `npm test` (counts visible). The GitHub CI result above is the evidence used instead.
